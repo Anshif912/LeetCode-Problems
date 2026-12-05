@@ -21,7 +21,7 @@ class Solution {
         ListNode curr=prev.next;
         for(int i=0;i<right-left;i++){
             ListNode nn=curr.next;
-            curr.next=curr.next.next;
+            curr.next=nn.next;
             nn.next=prev.next;
             prev.next=nn;
         }
