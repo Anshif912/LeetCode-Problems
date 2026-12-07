@@ -37,7 +37,8 @@ class LRUCache {
 
     public void put(int key, int value) {
         if (map.containsKey(key)) {
-            remove(map.get(key));
+            Node rem=map.get(key);
+            remove(rem);
             map.remove(key);
         }
         if (map.size() == capacity) {
