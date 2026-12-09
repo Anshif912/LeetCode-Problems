@@ -1,49 +1,58 @@
 class Trie {
 
-    class Node {
-        Node[] children = new Node[26];
-        boolean isEnd = false;
+    class Node{
+        Node[] children=new Node[26];
+        boolean isEnd=false;
     }
 
     Node root;
 
     public Trie() {
-        root = new Node();
+        root=new Node();
     }
-
+    
     public void insert(String word) {
-        Node curr = root;
-        for (int i = 0; i < word.length(); i++) {
-            int index = word.charAt(i) - 'a';
-            if (curr.children[index] == null) {
-                curr.children[index] = new Node();
-            }
-            curr = curr.children[index];
-        }
-        curr.isEnd = true;
-    }
+        Node curr=root;
+        for(int i=0;i<word.length();i++){
+            int p=word.charAt(i) -'a';
 
+            if(curr.children[p]==null){
+                curr.children[p]=new Node();
+            }
+            curr=curr.children[p];
+        }
+
+        curr.isEnd=true;
+        
+    }
+    
     public boolean search(String word) {
-        Node curr = root;
-        for (int i = 0; i < word.length(); i++) {
-            int index = word.charAt(i) - 'a';
-            if (curr.children[index] == null) {
-                return false;
-            }
-            curr = curr.children[index];
-        }
-        return curr.isEnd;
-    }
+        Node curr=root;
+        for(int i=0;i<word.length();i++){
+            int p=word.charAt(i) - 'a';
 
-    public boolean startsWith(String prefix) {
-        Node curr = root;
-        for (int i = 0; i < prefix.length(); i++) {
-            int index = prefix.charAt(i) - 'a';
-            if (curr.children[index] == null) {
+            if(curr.children[p]==null){
                 return false;
             }
-            curr = curr.children[index];
+            curr=curr.children[p];
         }
+
+        return curr.isEnd;
+        
+    }
+    
+    public boolean startsWith(String prefix) {
+        Node curr=root;
+        for(int i=0;i<prefix.length();i++){
+            int p=prefix.charAt(i) - 'a';
+
+            if(curr.children[p]==null){
+                return false;
+            }
+            curr=curr.children[p];
+        }
+
         return true;
+    
     }
 }
